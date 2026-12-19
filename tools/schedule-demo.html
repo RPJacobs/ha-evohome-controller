@@ -10,5 +10,5 @@ plans[id]={name,points};
 }
 const c=document.createElement("evohome-controller-week");c.setConfig({});document.body.appendChild(c);
 c.d=1;c.hass={language:"en",user:{is_admin:true},states:{"switch.demo":{entity_id:"switch.demo",attributes:{lokaal_schema_actief:true}}},callWS:async()=>({plans,revision:"demo"})};
-setTimeout(()=>{c.i=3;c.draw();const html=c.shadowRoot.innerText||c.shadowRoot.querySelector("main").innerText;document.title=[document.body.scrollHeight,html.includes("Tuesday"),html.includes("Living room"),c.shadowRoot.querySelectorAll(".blk").length,c.shadowRoot.querySelector("main").getBoundingClientRect().bottom].join("_")},100)
+setTimeout(()=>{c.i=1;c.draw();const html=c.shadowRoot.innerText||c.shadowRoot.querySelector("main").innerText;document.title=[document.body.scrollHeight,html.includes("Tuesday"),html.includes("Living room"),c.shadowRoot.querySelectorAll(".blk").length,c.shadowRoot.querySelector("main").getBoundingClientRect().bottom].join("_")},100)
 </script></body></html>
