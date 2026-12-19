@@ -6,7 +6,7 @@ Lokale Home Assistant-integratie voor een bestaande Evohome-installatie. Lees wa
 
 **Begin met alle drie de schakelaars uit.** De lokale zender gebruikt het radioadres van de fysieke controller. Activeer hem pas wanneer de EvoTouch volledig stroomloos is, ook op accu. Een tweede zender met hetzelfde adres kan tegenstrijdige opdrachten veroorzaken. Ook de radiatorproef kan de verwarming werkelijk inschakelen.
 
-[Protocolwiki in deze repository](docs/wiki/Start-NL.md) · [GitHub Wiki](https://github.com/RPJacobs/ha-evohome-controller/wiki/Start-NL)
+[Protocolwiki in deze repository](docs/wiki/Start-NL.md) · [GitHub Wiki](https://github.com/deWethouder/ha-evohome-controller/wiki/Start-NL)
 [Pakketten](docs/wiki/Pakketten.md) · [Overdracht](docs/wiki/Overdracht.md) · [Warmtevraag](docs/wiki/Warmtevraag.md)
 
 ![Weekprogramma met fictieve gegevens](docs/images/weekly-schedule.png)
@@ -15,14 +15,14 @@ De afbeeldingen tonen de Engelse interface met voorbeeldgegevens. De kaarten vol
 
 ## Openen in Home Assistant
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=RPJacobs&repository=ha-evohome-controller&category=integration)
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=deWethouder&repository=ha-evohome-controller&category=integration)
 [![Integratie toevoegen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=evohome_controller)
 
 1. Controleer eerst de [vereisten](#vereisten). Configureer MQTT en [RAMSES CC](https://github.com/ramses-rf/ramses_cc) en verifieer of de zones en het pakketlog beschikbaar zijn.
-2. Open de eerste knop met [HACS](https://www.hacs.xyz/) geïnstalleerd. Voeg de repository toe als **Integratie** en download Evohome Controller. Ontbreekt het voorstel? Voeg in HACS via het menu voor aangepaste repositories `https://github.com/RPJacobs/ha-evohome-controller` toe als integratie.
+2. Open de eerste knop met [HACS](https://www.hacs.xyz/) geïnstalleerd. Voeg de repository toe als **Integratie** en download Evohome Controller. Ontbreekt het voorstel? Voeg in HACS via het menu voor aangepaste repositories `https://github.com/deWethouder/ha-evohome-controller` toe als integratie.
 3. Herstart Home Assistant. Open daarna de tweede knop voor de configuratie. Controleer sensoren en zone-indeling met de zender uit.
 
-Zonder HACS kun je de [release downloaden](https://github.com/RPJacobs/ha-evohome-controller/releases/latest) en de [handmatige installatie](#installatie) volgen.
+Zonder HACS kun je de [release downloaden](https://github.com/deWethouder/ha-evohome-controller/releases/latest) en de [handmatige installatie](#installatie) volgen.
 
 ## Welke regelaar is actief?
 

@@ -1,14 +1,14 @@
 # Evohome Controller for Home Assistant
 
-**English** · [Nederlands](https://github.com/RPJacobs/ha-evohome-controller/wiki/Start-NL) · [Install and configure](https://github.com/RPJacobs/ha-evohome-controller#requirements) · [Latest release](https://github.com/RPJacobs/ha-evohome-controller/releases/latest)
+**English** · [Nederlands](https://github.com/deWethouder/ha-evohome-controller/wiki/Start-NL) · [Install and configure](https://github.com/deWethouder/ha-evohome-controller#requirements) · [Latest release](https://github.com/deWethouder/ha-evohome-controller/releases/latest)
 
 This guide describes the subset of the Honeywell Evohome RAMSES RF protocol used by this integration. It documents the implementation and observed behavior, not a manufacturer specification. All packet examples are synthetic.
 
 | Question | Read |
 | --- | --- |
-| What does the gateway send and what does a packet mean? | [MQTT transport and RF packets](https://github.com/RPJacobs/ha-evohome-controller/wiki/Packets) |
-| Who controls the heating, and what happens to overrides? | [EvoTouch handover](https://github.com/RPJacobs/ha-evohome-controller/wiki/Handover) |
-| Why does a radiator call for heat with a warm room average? | [Temperature, heat demand and diagnostics](https://github.com/RPJacobs/ha-evohome-controller/wiki/Heat-demand) |
+| What does the gateway send and what does a packet mean? | [MQTT transport and RF packets](https://github.com/deWethouder/ha-evohome-controller/wiki/Packets) |
+| Who controls the heating, and what happens to overrides? | [EvoTouch handover](https://github.com/deWethouder/ha-evohome-controller/wiki/Handover) |
+| Why does a radiator call for heat with a warm room average? | [Temperature, heat demand and diagnostics](https://github.com/deWethouder/ha-evohome-controller/wiki/Heat-demand) |
 
 ## Follow the data
 
@@ -23,9 +23,9 @@ This guide describes the subset of the Honeywell Evohome RAMSES RF protocol used
 | --- | --- |
 | Received frame with controller address | Negative RSSI distinguishes reception from a local echo. An address alone does not authenticate a transmitter. |
 | Exact gateway echo | Check receiver feedback separately. An echo cannot confirm valve movement. |
-| Two unanswered requests | Packet loss can mimic an absent controller. Review the additional [handover checks](https://github.com/RPJacobs/ha-evohome-controller/wiki/Handover). |
+| Two unanswered requests | Packet loss can mimic an absent controller. Review the additional [handover checks](https://github.com/deWethouder/ha-evohome-controller/wiki/Handover). |
 | Demand followed by a relay change | Check floor demand, boiler state and actual flow independently before attributing the change to one device. |
 
 ## Safe testing
 
-Start with transmission disabled. Use offline tests for protocol changes and keep a way to restore physical control. Avoid publishing raw logs or configuration exports. For timing and failure behavior see the [source](https://github.com/RPJacobs/ha-evohome-controller/tree/main/custom_components/evohome_controller) and [tests](https://github.com/RPJacobs/ha-evohome-controller/tree/main/tests). Timing thresholds below are software decisions. Scheduling, packet loss and logging latency can delay transitions.
+Start with transmission disabled. Use offline tests for protocol changes and keep a way to restore physical control. Avoid publishing raw logs or configuration exports. For timing and failure behavior see the [source](https://github.com/deWethouder/ha-evohome-controller/tree/main/custom_components/evohome_controller) and [tests](https://github.com/deWethouder/ha-evohome-controller/tree/main/tests). Timing thresholds below are software decisions. Scheduling, packet loss and logging latency can delay transitions.

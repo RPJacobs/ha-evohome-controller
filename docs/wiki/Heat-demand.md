@@ -1,6 +1,6 @@
 # Zone temperatures, heat demand and diagnostics
 
-[Wiki home](https://github.com/RPJacobs/ha-evohome-controller/wiki) · [Packets](https://github.com/RPJacobs/ha-evohome-controller/wiki/Packets) · [Handover](https://github.com/RPJacobs/ha-evohome-controller/wiki/Handover) · [Heat demand](https://github.com/RPJacobs/ha-evohome-controller/wiki/Heat-demand) · [Nederlands](https://github.com/RPJacobs/ha-evohome-controller/wiki/Warmtevraag)
+[Wiki home](https://github.com/deWethouder/ha-evohome-controller/wiki) · [Packets](https://github.com/deWethouder/ha-evohome-controller/wiki/Packets) · [Handover](https://github.com/deWethouder/ha-evohome-controller/wiki/Handover) · [Heat demand](https://github.com/deWethouder/ha-evohome-controller/wiki/Heat-demand) · [Nederlands](https://github.com/deWethouder/ha-evohome-controller/wiki/Warmtevraag)
 
 ## Measurements and schedules
 
@@ -36,6 +36,6 @@ When demand disappears, a pending request triggers zero without the usual positi
 | Demand visible but not forwarded | Active controller, feature switch, window status, zone byte, third address and last target change |
 | Echo received but relay stays off | Binding and independent `3EF0` feedback |
 | Confirmed zero but relay stays on | Floor controller demand, other sources and age of relay feedback |
-| Paused control | MQTT, RAMSES CC, clock and packet log rotation. Use the [recovery procedure](https://github.com/RPJacobs/ha-evohome-controller#handover-and-recovery) if needed. |
+| Paused control | MQTT, RAMSES CC, clock and packet log rotation. Use the [recovery procedure](https://github.com/deWethouder/ha-evohome-controller#handover-and-recovery) if needed. |
 
 A demand percentage is not a measured valve position. Check the relay, boiler, water flow and safe heat delivery independently.

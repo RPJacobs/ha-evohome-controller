@@ -1,8 +1,8 @@
 # Pakketten en transport in 1.6.4
 
-[English](https://github.com/RPJacobs/ha-evohome-controller/wiki/Packets) · **Nederlands**
+[English](https://github.com/deWethouder/ha-evohome-controller/wiki/Packets) · **Nederlands**
 
-[Wiki](https://github.com/RPJacobs/ha-evohome-controller/wiki/Start-NL) · [Overdracht](https://github.com/RPJacobs/ha-evohome-controller/wiki/Overdracht) · [Warmtevraag](https://github.com/RPJacobs/ha-evohome-controller/wiki/Warmtevraag)
+[Wiki](https://github.com/deWethouder/ha-evohome-controller/wiki/Start-NL) · [Overdracht](https://github.com/deWethouder/ha-evohome-controller/wiki/Overdracht) · [Warmtevraag](https://github.com/deWethouder/ha-evohome-controller/wiki/Warmtevraag)
 
 ## Van MQTT naar pakketlog
 

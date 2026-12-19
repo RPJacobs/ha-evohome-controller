@@ -1,6 +1,6 @@
 # Honeywell Evohome Controller for Home Assistant
 
-**English** · [Nederlands](README.nl.md) · [Protocol wiki](https://github.com/RPJacobs/ha-evohome-controller/wiki) · [Latest release](https://github.com/RPJacobs/ha-evohome-controller/releases/latest)
+**English** · [Nederlands](README.nl.md) · [Protocol wiki](https://github.com/deWethouder/ha-evohome-controller/wiki) · [Latest release](https://github.com/deWethouder/ha-evohome-controller/releases/latest)
 
 Control a Honeywell Evohome heating system locally with **Home Assistant, RAMSES RF and MQTT**. Adjust individual rooms, edit a weekly schedule, monitor HR92 radiator valves and track heat demand from an HCE80 underfloor heating controller. When the physical EvoTouch is in charge, Home Assistant follows it and forwards temperature changes.
 
@@ -13,16 +13,16 @@ Control a Honeywell Evohome heating system locally with **Home Assistant, RAMSES
 
 ## Install with HACS
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=RPJacobs&repository=ha-evohome-controller&category=integration)
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=deWethouder&repository=ha-evohome-controller&category=integration)
 [![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=evohome_controller)
 
 1. Back up Home Assistant. Check the [requirements](#requirements) and confirm that RAMSES CC can see your controller, sensors and actuators.
-2. Use the **first button** to open this custom repository in [HACS](https://www.hacs.xyz/). Add it as an **Integration** and download Evohome Controller. If needed, add `https://github.com/RPJacobs/ha-evohome-controller` manually under HACS → Custom repositories.
+2. Use the **first button** to open this custom repository in [HACS](https://www.hacs.xyz/). Add it as an **Integration** and download Evohome Controller. If needed, add `https://github.com/deWethouder/ha-evohome-controller` manually under HACS → Custom repositories.
 3. Restart Home Assistant. Use the **second button** or go to **Settings → Devices & services → Add integration → Evohome Controller**.
 4. Verify the detected controller and zone names. Pick the room that uses the EvoTouch's own temperature sensor and an independent Home Assistant temperature sensor in °C to replace it during local control. Resolve other missing sensors in RAMSES CC first.
 5. Check every room and configure your schedule **before enabling transmission**. A new schedule starts at **5 °C every day**. This is a setpoint and can still cause heating.
 
-**Manual installation** — Download the [release source archive](https://github.com/RPJacobs/ha-evohome-controller/releases/latest). Copy the complete [evohome_controller](custom_components/evohome_controller) folder to `<config>/custom_components/evohome_controller/`. Check that `manifest.json`, the JavaScript files, `brand/` and `translations/` are directly inside it. Continue from step 3.
+**Manual installation** — Download the [release source archive](https://github.com/deWethouder/ha-evohome-controller/releases/latest). Copy the complete [evohome_controller](custom_components/evohome_controller) folder to `<config>/custom_components/evohome_controller/`. Check that `manifest.json`, the JavaScript files, `brand/` and `translations/` are directly inside it. Continue from step 3.
 
 ## Requirements
 

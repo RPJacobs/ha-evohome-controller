@@ -2,10 +2,10 @@
   "domain": "evohome_controller",
   "name": "Evohome Controller",
   "codeowners": [
-    "@RPJacobs"
+    "@deWethouder"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/RPJacobs/ha-evohome-controller",
+  "documentation": "https://github.com/deWethouder/ha-evohome-controller",
   "integration_type": "hub",
   "iot_class": "local_polling",
   "requirements": [],
@@ -19,5 +19,5 @@
     "panel_custom",
     "lovelace"
   ],
-  "issue_tracker": "https://github.com/RPJacobs/ha-evohome-controller/issues"
+  "issue_tracker": "https://github.com/deWethouder/ha-evohome-controller/issues"
 }

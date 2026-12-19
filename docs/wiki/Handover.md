@@ -1,6 +1,6 @@
 # EvoTouch handover and zone overrides
 
-[Wiki home](https://github.com/RPJacobs/ha-evohome-controller/wiki) · [Packets](https://github.com/RPJacobs/ha-evohome-controller/wiki/Packets) · [Handover](https://github.com/RPJacobs/ha-evohome-controller/wiki/Handover) · [Heat demand](https://github.com/RPJacobs/ha-evohome-controller/wiki/Heat-demand) · [Nederlands](https://github.com/RPJacobs/ha-evohome-controller/wiki/Overdracht)
+[Wiki home](https://github.com/deWethouder/ha-evohome-controller/wiki) · [Packets](https://github.com/deWethouder/ha-evohome-controller/wiki/Packets) · [Handover](https://github.com/deWethouder/ha-evohome-controller/wiki/Handover) · [Heat demand](https://github.com/deWethouder/ha-evohome-controller/wiki/Heat-demand) · [Nederlands](https://github.com/deWethouder/ha-evohome-controller/wiki/Overdracht)
 
 ## When EvoTouch returns
 

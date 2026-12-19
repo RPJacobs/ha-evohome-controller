@@ -1,6 +1,6 @@
 # RAMSES RF packets and MQTT transport
 
-[Wiki home](https://github.com/RPJacobs/ha-evohome-controller/wiki) · [Packets](https://github.com/RPJacobs/ha-evohome-controller/wiki/Packets) · [Handover](https://github.com/RPJacobs/ha-evohome-controller/wiki/Handover) · [Heat demand](https://github.com/RPJacobs/ha-evohome-controller/wiki/Heat-demand) · [Nederlands](https://github.com/RPJacobs/ha-evohome-controller/wiki/Pakketten)
+[Wiki home](https://github.com/deWethouder/ha-evohome-controller/wiki) · [Packets](https://github.com/deWethouder/ha-evohome-controller/wiki/Packets) · [Handover](https://github.com/deWethouder/ha-evohome-controller/wiki/Handover) · [Heat demand](https://github.com/deWethouder/ha-evohome-controller/wiki/Heat-demand) · [Nederlands](https://github.com/deWethouder/ha-evohome-controller/wiki/Pakketten)
 
 ## Transport
 
@@ -31,7 +31,7 @@ In the table, `zz` is a zone index, `tttt` a big-endian temperature in hundredth
 | `2309` | Controller → zones or requester | Repeated `zztttt` setpoints. A setpoint alone does not confirm override mode. |
 | `30C9` | Controller → zones | Repeated `zztttt` signed measurements. Follower display range −20 to 55 °C. |
 | `30C9` | Sensor → self broadcast | One block. Index 01 for device type 03, otherwise 00. Map the source to the configured zone. |
-| `2349` | Gateway ↔ EvoTouch | Query `zz00`. Seven or thirteen bytes in a mode report. See the [mode table](https://github.com/RPJacobs/ha-evohome-controller/wiki/Handover). |
+| `2349` | Gateway ↔ EvoTouch | Query `zz00`. Seven or thirteen bytes in a mode report. See the [mode table](https://github.com/deWethouder/ha-evohome-controller/wiki/Handover). |
 | `2E04` | EvoTouch → HA | System mode for display. 0 automatic, 1 heating off, 2 eco/boost, 3 away, 4 holiday, 6 day off, 7 custom. |
 | `3150` | HR92 → controller | `zzpp`. Require matching source, zone and third address. |
 | `12B0` | HR92 → controller | `zz00xx` closed, `zzC8xx` open, otherwise unknown. |
