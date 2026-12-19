@@ -1,0 +1,161 @@
+{
+  "title": "Evohome Controller",
+  "config": {
+    "step": {
+      "user": {
+        "title": "RAMSES CC",
+        "data": {
+          "controller": "Controller"
+        }
+      },
+      "sensor": {
+        "title": "Replace EvoTouch sensor",
+        "description": "Detected on {controller} • {zones}. Choose the EvoTouch zone and an existing °C sensor. New schedules start at 5 °C. Enable transmission only after disconnecting the EvoTouch.",
+        "data": {
+          "zone": "Zone",
+          "sensor": "Temperature sensor"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Already configured.",
+      "need_ramses": "Install and configure RAMSES CC first.",
+      "gateway": "Check the RAMSES CC MQTT gateway and packet log.",
+      "no_zones": "No active RAMSES CC with Evohome zones found."
+    },
+    "error": {
+      "temperature": "Choose an existing temperature sensor in °C.",
+      "unresolved": "Check missing zone sensors in RAMSES CC."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "controller": {
+        "name": "EvoTouch demand"
+      },
+      "floor": {
+        "name": "HCE80 demand"
+      },
+      "relay": {
+        "name": "BDR91 relay state"
+      },
+      "floor_starts": {
+        "name": "HCE80 starts last hour"
+      },
+      "relay_starts": {
+        "name": "BDR91 starts last hour"
+      },
+      "floor_interval": {
+        "name": "HCE80 median start interval last hour"
+      },
+      "relay_duration": {
+        "name": "BDR91 median on-time last hour"
+      },
+      "last_seen": {
+        "name": "Last usable RF message"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Evohome Controller",
+        "menu_options": {
+          "day": "Edit a day",
+          "copy_day": "Copy a day to other days",
+          "week": "Copy a week to other zones",
+          "sensor": "Replace EvoTouch sensor",
+          "windows": "Window contacts",
+          "equipment": "Boiler and readings"
+        }
+      },
+      "day": {
+        "title": "Edit a day",
+        "data": {
+          "zone": "Zone",
+          "day": "Day"
+        }
+      },
+      "edit": {
+        "title": "{zone} · {day}",
+        "description": "Enter time and temperature together. Clear both to remove a switch. The last target continues until the next switch. Use 00:00 and 5 °C for a whole day off.",
+        "data": {
+          "time0": "Time 1",
+          "temp0": "Temperature 1",
+          "time1": "Time 2",
+          "temp1": "Temperature 2",
+          "time2": "Time 3",
+          "temp2": "Temperature 3",
+          "time3": "Time 4",
+          "temp3": "Temperature 4",
+          "time4": "Time 5",
+          "temp4": "Temperature 5",
+          "time5": "Time 6",
+          "temp5": "Temperature 6",
+          "time6": "Time 7",
+          "temp6": "Temperature 7",
+          "time7": "Time 8",
+          "temp7": "Temperature 8"
+        }
+      },
+      "copy_day": {
+        "title": "Copy a day to other days",
+        "description": "Saving replaces the selected days in this zone.",
+        "data": {
+          "zone": "Zone",
+          "day": "From day",
+          "days": "To days"
+        }
+      },
+      "week": {
+        "title": "Copy a week to other zones",
+        "description": "Saving replaces all seven days in the selected zones.",
+        "data": {
+          "source": "Source zone",
+          "targets": "Destination zones"
+        }
+      },
+      "sensor": {
+        "title": "Replace EvoTouch sensor",
+        "description": "Temperature source for {zone}",
+        "data": {
+          "sensor": "Temperature sensor"
+        }
+      },
+      "windows": {
+        "title": "Window contacts",
+        "data": {
+          "zone": "Room"
+        }
+      },
+      "contact": {
+        "title": "{zone}",
+        "description": "HR92 automatic. On = open. Suggestions · {suggestions}",
+        "data": {
+          "contacts": "Extra window contacts"
+        }
+      },
+      "equipment": {
+        "title": "Boiler and readings",
+        "description": "Optional · display only",
+        "data": {
+          "phase": "Boiler status",
+          "power": "Burner power",
+          "supply": "Flow",
+          "return": "Return",
+          "pump": "Pump speed"
+        }
+      }
+    },
+    "error": {
+      "invalid": "Use 1–8 complete entries, 10 minutes apart. Choose 5–22 °C in steps of 0.5.",
+      "same": "Select at least one other destination and exclude the source.",
+      "temperature": "Select a °C sensor."
+    },
+    "abort": {
+      "unavailable": "Integration not loaded.",
+      "conflict": "Schedule changed. Reopen this form.",
+      "own_contact": "HR92 included automatically. Choose external contacts."
+    }
+  }
+}

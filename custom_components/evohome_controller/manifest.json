@@ -1,0 +1,23 @@
+{
+  "domain": "evohome_controller",
+  "name": "Evohome Controller",
+  "codeowners": [
+    "@RPJacobs"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/RPJacobs/ha-evohome-controller",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "version": "1.6.3",
+  "dependencies": [
+    "mqtt",
+    "ramses_cc"
+  ],
+  "after_dependencies": [
+    "frontend",
+    "panel_custom",
+    "lovelace"
+  ],
+  "issue_tracker": "https://github.com/RPJacobs/ha-evohome-controller/issues"
+}

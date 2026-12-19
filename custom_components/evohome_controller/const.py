@@ -1,0 +1,1 @@
+DOMAIN = "evohome_controller"

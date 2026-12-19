@@ -1,0 +1,161 @@
+{
+  "title": "Evohome Controller",
+  "config": {
+    "step": {
+      "user": {
+        "title": "RAMSES CC",
+        "data": {
+          "controller": "Controller"
+        }
+      },
+      "sensor": {
+        "title": "EvoTouch-sensor vervangen",
+        "description": "Gevonden bij {controller} • {zones}. Kies de zone van de EvoTouch en een bestaande sensor in °C. Nieuwe schema’s starten op 5 °C. Activeer de zender pas als de EvoTouch stroomloos is.",
+        "data": {
+          "zone": "Zone",
+          "sensor": "Temperatuursensor"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Al geconfigureerd.",
+      "need_ramses": "Installeer en configureer eerst RAMSES CC.",
+      "gateway": "Controleer de RAMSES CC MQTT-gateway en het pakketlogboek.",
+      "no_zones": "Geen actieve RAMSES CC met Evohome-zones gevonden."
+    },
+    "error": {
+      "temperature": "Kies een bestaande temperatuursensor in °C.",
+      "unresolved": "Controleer de ontbrekende zonevoelers in RAMSES CC."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "controller": {
+        "name": "EvoTouch warmtevraag"
+      },
+      "floor": {
+        "name": "HCE80 warmtevraag"
+      },
+      "relay": {
+        "name": "BDR91 relaisstand"
+      },
+      "floor_starts": {
+        "name": "HCE80 starts afgelopen uur"
+      },
+      "relay_starts": {
+        "name": "BDR91 starts afgelopen uur"
+      },
+      "floor_interval": {
+        "name": "HCE80 mediane startafstand afgelopen uur"
+      },
+      "relay_duration": {
+        "name": "BDR91 mediane aan-tijd afgelopen uur"
+      },
+      "last_seen": {
+        "name": "Laatste bruikbare RF-melding"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Evohome Controller",
+        "menu_options": {
+          "day": "Dagprogramma wijzigen",
+          "copy_day": "Dag naar andere dagen kopiëren",
+          "week": "Week naar andere zones kopiëren",
+          "sensor": "EvoTouch-sensor vervangen",
+          "windows": "Raamcontacten",
+          "equipment": "Ketel en metingen"
+        }
+      },
+      "day": {
+        "title": "Dagprogramma wijzigen",
+        "data": {
+          "zone": "Zone",
+          "day": "Dag"
+        }
+      },
+      "edit": {
+        "title": "{zone} · {day}",
+        "description": "Vul per schakelmoment een tijd en temperatuur in. Wis beide velden om een moment te verwijderen. De laatste temperatuur blijft gelden tot het volgende moment. Kies 00:00 en 5 °C voor een hele dag uit.",
+        "data": {
+          "time0": "Tijd 1",
+          "temp0": "Temperatuur 1",
+          "time1": "Tijd 2",
+          "temp1": "Temperatuur 2",
+          "time2": "Tijd 3",
+          "temp2": "Temperatuur 3",
+          "time3": "Tijd 4",
+          "temp3": "Temperatuur 4",
+          "time4": "Tijd 5",
+          "temp4": "Temperatuur 5",
+          "time5": "Tijd 6",
+          "temp5": "Temperatuur 6",
+          "time6": "Tijd 7",
+          "temp6": "Temperatuur 7",
+          "time7": "Tijd 8",
+          "temp7": "Temperatuur 8"
+        }
+      },
+      "copy_day": {
+        "title": "Dag naar andere dagen kopiëren",
+        "description": "Opslaan vervangt de gekozen dagen in deze zone.",
+        "data": {
+          "zone": "Zone",
+          "day": "Van dag",
+          "days": "Naar dagen"
+        }
+      },
+      "week": {
+        "title": "Week naar andere zones kopiëren",
+        "description": "Opslaan vervangt alle zeven dagen in de gekozen doelzones.",
+        "data": {
+          "source": "Van zone",
+          "targets": "Naar zones"
+        }
+      },
+      "sensor": {
+        "title": "EvoTouch-sensor vervangen",
+        "description": "Temperatuurbron voor {zone}",
+        "data": {
+          "sensor": "Temperatuursensor"
+        }
+      },
+      "windows": {
+        "title": "Raamcontacten",
+        "data": {
+          "zone": "Kamer"
+        }
+      },
+      "contact": {
+        "title": "{zone}",
+        "description": "HR92 automatisch. Aan = open. Suggesties · {suggestions}",
+        "data": {
+          "contacts": "Extra raamcontacten"
+        }
+      },
+      "equipment": {
+        "title": "Ketel en metingen",
+        "description": "Optioneel · alleen weergave",
+        "data": {
+          "phase": "Ketelstatus",
+          "power": "Brandervermogen",
+          "supply": "Aanvoer",
+          "return": "Retour",
+          "pump": "Pompsnelheid"
+        }
+      }
+    },
+    "error": {
+      "invalid": "Vul 1 tot 8 volledige momenten in, minimaal 10 minuten uit elkaar. Kies 5–22 °C in stappen van 0,5.",
+      "same": "Kies minstens één ander doel. Laat de bron buiten de selectie.",
+      "temperature": "Kies een sensor in °C."
+    },
+    "abort": {
+      "unavailable": "Integratie nog niet geladen.",
+      "conflict": "Schema ondertussen gewijzigd. Open opnieuw.",
+      "own_contact": "HR92 automatisch gekoppeld. Kies externe contacten."
+    }
+  }
+}
