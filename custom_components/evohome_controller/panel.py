@@ -13,6 +13,7 @@ from homeassistant.util import dt as dt_util
 from datetime import timedelta
 
 from .const import DOMAIN
+from .language import text
 from .sources import COMPARISON_ENTITIES, ha_sample, refresh_room
 from .planner import DISPATCH_WINDOW, decision, duration, evaluate, temperature, validate
 from .controller import MAX_TICK_GAP, number, recent
@@ -455,8 +456,8 @@ async def start(hass,entry):
         hass.data[DOMAIN + "_api"] = True
     await rt.simulate(None)
     await panel_custom.async_register_panel(hass, PANEL, "evohome-local-panel",
-        sidebar_title="Verwarming", sidebar_icon="mdi:home-thermometer-outline",
-        module_url=JS, require_admin=True)
+        sidebar_title=text(hass,"Heating","Verwarming"), sidebar_icon="mdi:home-thermometer-outline",
+        module_url=JS+"?v=164", require_admin=True)
     try:
         for callback in (rt.simulate, rt.tick):
             rt.timers.append(async_track_time_interval(hass, callback, timedelta(seconds=30)))

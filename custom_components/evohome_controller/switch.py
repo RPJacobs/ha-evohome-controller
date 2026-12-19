@@ -1,6 +1,7 @@
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.exceptions import HomeAssistantError
 from .const import DOMAIN
+from .language import display_status
 import time
 
 async def async_setup_entry(hass,entry,async_add_entities):
@@ -9,7 +10,8 @@ async def async_setup_entry(hass,entry,async_add_entities):
 
 class Radio(SwitchEntity):
     _attr_should_poll=False
-    _attr_name="Evohome lokale zoneregeling"
+    _attr_has_entity_name=True
+    _attr_translation_key="local_radio"
     _attr_icon="mdi:radio-tower"
     def __init__(self,rt):
         self.rt=rt
@@ -23,7 +25,7 @@ class Radio(SwitchEntity):
     def is_on(self):return self.rt.settings["enabled"]
     @property
     def extra_state_attributes(self):
-        return dict(status=self.rt.status,regelaar=("Uit" if not self.is_on else "EvoTouch" if self.rt.touch.active else "Home Assistant"),
+        return dict(status=display_status(self.rt),regelaar=("Uit" if not self.is_on else "EvoTouch" if self.rt.touch.active else "Home Assistant"),
             lokaal_schema_actief=self.rt.status=="actief",ontbrekende_metingen=[r["name"] for r in self.rt.rooms.values() if r["current"] is None],
                     radio_echo=self.rt.last or None,ketelrelais_direct=False)
     async def set_enabled(self,value):
@@ -38,7 +40,7 @@ class Radio(SwitchEntity):
             rt.due=0
             rt.retry=0
         await rt.tick(None)
-        if value and not rt.settings["enabled"]:raise HomeAssistantError("EvoTouch is nog aanwezig.")
+        if value and not rt.settings["enabled"]:raise HomeAssistantError(translation_domain=DOMAIN, translation_key="evotouch_is_still_present")
     async def async_turn_on(self,**kwargs):await self.set_enabled(True)
     async def async_turn_off(self,**kwargs):await self.set_enabled(False)
 
@@ -48,7 +50,7 @@ class Radiators(Radio):
         super().__init__(rt)
         self.test=test
         self._attr_unique_id=rt.entry.entry_id+("_rad_test" if test else "_rad_demand")
-        self._attr_name="Evohome radiatorproef 3 minuten" if test else "Evohome radiatorvraag BDR91"
+        self._attr_translation_key="rad_test" if test else "rad_demand"
         self._attr_icon="mdi:timer-outline" if test else "mdi:radiator"
     @property
     def is_on(self):

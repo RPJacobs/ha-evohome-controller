@@ -4,6 +4,7 @@ from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.helpers import selector as sel
 from .const import DOMAIN
+from .language import text
 from .topology import choices,edit,copy_week
 
 def select(pairs,multi=False):
@@ -20,9 +21,17 @@ def valid_temp(hass,eid):
     return s is not None and s.attributes.get("unit_of_measurement")=="°C" and s.attributes.get("device_class")=="temperature"
 def labels(names):
     return list(names.items())
-DAYS=["Maandag","Dinsdag","Woensdag","Donderdag","Vrijdag","Zaterdag","Zondag"]
-def days(exclude=None):
-    return [(str(i),d) for i,d in enumerate(DAYS) if i!=exclude]
+def weekdays(hass):
+    return text(hass,
+        ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"])
+
+
+def day_selector(multiple=False):
+    return sel.SelectSelector(sel.SelectSelectorConfig(
+        options=[str(i) for i in range(7)], translation_key="weekday",
+        multiple=multiple, mode=sel.SelectSelectorMode.DROPDOWN))
+
 
 class EvohomeFlow(config_entries.ConfigFlow,domain=DOMAIN):
     VERSION=1
@@ -84,7 +93,7 @@ class Options(config_entries.OptionsFlow):
             self.day=int(user_input["day"])
             return await self.async_step_edit()
         return self.async_show_form(step_id="day",data_schema=vol.Schema({
-            required("zone"):select(labels(self.names)),required("day"):select(days())}))
+            required("zone"):select(labels(self.names)),required("day"):day_selector()}))
     async def async_step_edit(self,user_input=None):
         old=[p for p in self.base["plans"][self.zone]["points"] if p["day"]==self.day]
         errs={}
@@ -108,7 +117,7 @@ class Options(config_entries.OptionsFlow):
                 marker=vol.Optional(key,description={"suggested_value":row[what]}) if row else vol.Optional(key)
                 fields[marker]=widget
         return self.async_show_form(step_id="edit",data_schema=vol.Schema(fields),errors=errs,
-            description_placeholders={"zone":self.names[self.zone],"day":DAYS[self.day]})
+            description_placeholders={"zone":self.names[self.zone],"day":weekdays(self.hass)[self.day]})
 
     async def async_step_copy_day(self,user_input=None):
         errs={}
@@ -123,8 +132,8 @@ class Options(config_entries.OptionsFlow):
                 except ValueError:errs["base"]="invalid"
                 else:return await self.save(doc,[z])
         return self.async_show_form(step_id="copy_day",errors=errs,data_schema=vol.Schema({
-            required("zone"):select(labels(self.names)),required("day"):select(days()),
-            required("days"):select(days(),True)}))
+            required("zone"):select(labels(self.names)),required("day"):day_selector(),
+            required("days"):day_selector(True)}))
     async def async_step_week(self,user_input=None):
         errs={}
         if user_input:

@@ -53,6 +53,308 @@
       },
       "last_seen": {
         "name": "Laatste bruikbare RF-melding"
+      },
+      "master": {
+        "name": "Regelaar",
+        "state": {
+          "Uit": "Uit",
+          "Wachten": "Wachten",
+          "EvoTouch": "EvoTouch",
+          "Home Assistant": "Home Assistant"
+        }
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "actief": "actief",
+          "opstarten": "opstarten",
+          "zender uit": "zender uit",
+          "EvoTouch regelt": "EvoTouch regelt",
+          "RAMSES CC niet beschikbaar": "RAMSES CC niet beschikbaar",
+          "wacht op RF": "wacht op RF",
+          "EvoTouch · wacht op RAMSES": "EvoTouch · wacht op RAMSES"
+        },
+        "state_attributes": {
+          "controleverzoeken": {
+            "name": "Controleverzoeken"
+          },
+          "radio_echo": {
+            "name": "Radio-echo"
+          },
+          "laatste_evotouch": {
+            "name": "Laatste EvoTouch"
+          },
+          "ontbrekende_metingen": {
+            "name": "Ontbrekende metingen"
+          }
+        }
+      },
+      "schedule": {
+        "name": "Actief schema",
+        "state": {
+          "Gepauzeerd": "Gepauzeerd",
+          "HA": "HA",
+          "EvoTouch": "EvoTouch"
+        }
+      },
+      "sent": {
+        "name": "Radiatorvraag verzonden",
+        "state_attributes": {
+          "status": {
+            "name": "Status",
+            "state": {
+              "uit": "uit",
+              "storing": "storing",
+              "EvoTouch gedetecteerd": "EvoTouch gedetecteerd",
+              "radio-echo": "radio-echo",
+              "geen radio-echo": "geen radio-echo",
+              "geen vraag": "geen vraag",
+              "EvoTouch regelt": "EvoTouch regelt"
+            }
+          },
+          "vraag_per_knop": {
+            "name": "Vraag per knop"
+          }
+        }
+      },
+      "request": {
+        "name": "Warmtevraag {zone}"
+      }
+    },
+    "binary_sensor": {
+      "window": {
+        "name": "Raam {zone}",
+        "state_attributes": {
+          "open_bronnen": {
+            "name": "Open bronnen"
+          },
+          "onbekende_bronnen": {
+            "name": "Onbekende bronnen"
+          },
+          "bronnen": {
+            "name": "Bronnen"
+          },
+          "lokaal_gepauzeerd": {
+            "name": "Lokaal gepauzeerd"
+          }
+        }
+      }
+    },
+    "switch": {
+      "local_radio": {
+        "name": "Lokale zoneregeling",
+        "state_attributes": {
+          "status": {
+            "name": "Status",
+            "state": {
+              "actief": "actief",
+              "opstarten": "opstarten",
+              "zender uit": "zender uit",
+              "EvoTouch regelt": "EvoTouch regelt",
+              "RAMSES CC niet beschikbaar": "RAMSES CC niet beschikbaar",
+              "wacht op RF": "wacht op RF",
+              "EvoTouch · wacht op RAMSES": "EvoTouch · wacht op RAMSES"
+            }
+          },
+          "regelaar": {
+            "name": "Regelaar",
+            "state": {
+              "Uit": "Uit"
+            }
+          },
+          "lokaal_schema_actief": {
+            "name": "Lokaal schema actief"
+          },
+          "ontbrekende_metingen": {
+            "name": "Ontbrekende metingen"
+          },
+          "radio_echo": {
+            "name": "Radio-echo"
+          },
+          "ketelrelais_direct": {
+            "name": "Ketelrelais direct"
+          }
+        }
+      },
+      "rad_test": {
+        "name": "Radiatorproef 3 minuten",
+        "state_attributes": {
+          "status": {
+            "name": "Status",
+            "state": {
+              "uit": "uit",
+              "storing": "storing",
+              "EvoTouch gedetecteerd": "EvoTouch gedetecteerd",
+              "radio-echo": "radio-echo",
+              "geen radio-echo": "geen radio-echo",
+              "geen vraag": "geen vraag",
+              "EvoTouch regelt": "EvoTouch regelt"
+            }
+          },
+          "laatste_opdracht_pct": {
+            "name": "Laatste opdracht (%)"
+          },
+          "vraag_per_knop": {
+            "name": "Vraag per knop"
+          },
+          "relais": {
+            "name": "Relais"
+          },
+          "nulmelding_nodig": {
+            "name": "Nulmelding nodig"
+          },
+          "proef_resterend_s": {
+            "name": "Resterende proeftijd (s)"
+          }
+        }
+      },
+      "rad_demand": {
+        "name": "Radiatorvraag BDR91",
+        "state_attributes": {
+          "status": {
+            "name": "Status",
+            "state": {
+              "uit": "uit",
+              "storing": "storing",
+              "EvoTouch gedetecteerd": "EvoTouch gedetecteerd",
+              "radio-echo": "radio-echo",
+              "geen radio-echo": "geen radio-echo",
+              "geen vraag": "geen vraag",
+              "EvoTouch regelt": "EvoTouch regelt"
+            }
+          },
+          "laatste_opdracht_pct": {
+            "name": "Laatste opdracht (%)"
+          },
+          "vraag_per_knop": {
+            "name": "Vraag per knop"
+          },
+          "relais": {
+            "name": "Relais"
+          },
+          "nulmelding_nodig": {
+            "name": "Nulmelding nodig"
+          },
+          "proef_resterend_s": {
+            "name": "Resterende proeftijd (s)"
+          }
+        }
+      }
+    },
+    "climate": {
+      "zone": {
+        "state_attributes": {
+          "open_bronnen": {
+            "name": "Open bronnen"
+          },
+          "onbekende_bronnen": {
+            "name": "Onbekende bronnen"
+          },
+          "preset_mode": {
+            "name": "Programma",
+            "state": {
+              "Schema": "Schema",
+              "Tijdelijk": "Tijdelijk",
+              "Permanent": "Permanent",
+              "Tot volgende wisseling": "Tot volgende wisseling"
+            }
+          },
+          "regelaar": {
+            "name": "Regelaar"
+          },
+          "evotouch_modus": {
+            "name": "EvoTouch-modus",
+            "state": {
+              "Schema": "Schema",
+              "Tijdelijk": "Tijdelijk",
+              "Permanent": "Permanent",
+              "Tot volgende wisseling": "Tot volgende wisseling"
+            }
+          },
+          "systeemmodus": {
+            "name": "Systeemmodus",
+            "state": {
+              "Automatisch": "Automatisch",
+              "Verwarming uit": "Verwarming uit",
+              "Afwezig": "Afwezig",
+              "Vakantie": "Vakantie",
+              "Vrije dag": "Vrije dag",
+              "Aangepast": "Aangepast"
+            }
+          },
+          "zender": {
+            "name": "Zender",
+            "state": {
+              "actief": "actief",
+              "opstarten": "opstarten",
+              "zender uit": "zender uit",
+              "EvoTouch regelt": "EvoTouch regelt",
+              "RAMSES CC niet beschikbaar": "RAMSES CC niet beschikbaar",
+              "wacht op RF": "wacht op RF",
+              "EvoTouch · wacht op RAMSES": "EvoTouch · wacht op RAMSES"
+            }
+          },
+          "bron": {
+            "name": "Bron",
+            "state": {
+              "HR92-gemiddelde": "HR92-gemiddelde"
+            }
+          },
+          "meting": {
+            "name": "Meting"
+          },
+          "programma": {
+            "name": "Programma"
+          },
+          "tot": {
+            "name": "Tot"
+          },
+          "raam_open": {
+            "name": "Raam open"
+          },
+          "laatste_radio_echo": {
+            "name": "Laatste radio echo"
+          },
+          "direct_ketelcommando": {
+            "name": "Direct ketelcommando"
+          },
+          "warmtevraag_pct": {
+            "name": "Warmtevraag (%)"
+          },
+          "warmtevraag_per_knop": {
+            "name": "Warmtevraag per knop"
+          },
+          "wacht_op_evotouch": {
+            "name": "Wacht op EvoTouch"
+          },
+          "laatste_evotouch": {
+            "name": "Laatste EvoTouch"
+          },
+          "doel_ontvangen": {
+            "name": "Doel ontvangen"
+          },
+          "wijziging_in_afwachting": {
+            "name": "Wijziging in afwachting"
+          },
+          "aangevraagd": {
+            "name": "Aangevraagd"
+          },
+          "raam_bronnen": {
+            "name": "Raambronnen"
+          },
+          "temperaturen_per_knop": {
+            "name": "Temperaturen per knop"
+          },
+          "metingen_per_knop": {
+            "name": "Metingen per knop"
+          },
+          "aantal_metingen": {
+            "name": "Aantal metingen"
+          },
+          "knoppen_zonder_meting": {
+            "name": "Knoppen zonder meting"
+          }
+        }
       }
     }
   },
@@ -156,6 +458,75 @@
       "unavailable": "Integratie nog niet geladen.",
       "conflict": "Schema ondertussen gewijzigd. Open opnieuw.",
       "own_contact": "HR92 automatisch gekoppeld. Kies externe contacten."
+    }
+  },
+  "exceptions": {
+    "evotouch_is_still_present": {
+      "message": "EvoTouch is nog aanwezig."
+    },
+    "temperature_missing": {
+      "message": "Temperatuur ontbreekt"
+    },
+    "unknown_schedule": {
+      "message": "Onbekend programma"
+    },
+    "only_heating_is_supported": {
+      "message": "Alleen verwarming"
+    },
+    "choose_5_22_c_in_steps_of_0_5_c": {
+      "message": "Kies 5 t/m 22 °C in stappen van 0,5 °C."
+    },
+    "local_transmitter_paused": {
+      "message": "Lokale zender is gepauzeerd."
+    },
+    "window_open_or_no_recent_temperature_reading": {
+      "message": "Raam open of geen recente temperatuur."
+    },
+    "saved_transmission_is_still_unconfirmed": {
+      "message": "Opgeslagen. Verzending nog niet bevestigd."
+    },
+    "check_the_transmitter_bdr91_and_hr92": {
+      "message": "Controleer zender, BDR91 en HR92"
+    },
+    "forwarding_is_already_enabled": {
+      "message": "Doorgifte is al ingeschakeld"
+    },
+    "test_already_running": {
+      "message": "Proef loopt al"
+    },
+    "stop_the_test_first": {
+      "message": "Stop eerst de proef"
+    },
+    "no_recent_connection_to_evotouch": {
+      "message": "Geen recente verbinding met de EvoTouch."
+    },
+    "ramses_zone_missing_or_disabled": {
+      "message": "RAMSES-zone ontbreekt of is uitgeschakeld."
+    },
+    "ramses_could_not_forward_the_change": {
+      "message": "RAMSES kon de wijziging niet doorgeven."
+    },
+    "ramses_cc_is_not_loaded": {
+      "message": "RAMSES CC is niet geladen"
+    },
+    "legacy_configuration_without_zones_set_up_this_integration_again": {
+      "message": "Oude configuratie zonder zones. Configureer deze integratie opnieuw."
+    },
+    "cannot_read_the_ramses_log": {
+      "message": "Kan het RAMSES-log niet lezen."
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "0": "Maandag",
+        "1": "Dinsdag",
+        "2": "Woensdag",
+        "3": "Donderdag",
+        "4": "Vrijdag",
+        "5": "Zaterdag",
+        "6": "Zondag"
+      }
     }
   }
 }

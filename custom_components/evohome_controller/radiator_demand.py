@@ -1,4 +1,5 @@
 """Report only this controller radiator demand. The HCE80 owns its own request."""
+from .const import DOMAIN
 import asyncio
 import json
 import logging
@@ -66,13 +67,13 @@ class Demand:
         async with rt.lock:
             if on and (self.stopping or not rt.settings["enabled"] or rt.status!="actief"
                        or not rt.site.get("relay") or not rt.site.get("heads")):
-                raise HomeAssistantError("Controleer zender, BDR91 en HR92")
+                raise HomeAssistantError(translation_domain=DOMAIN, translation_key="check_the_transmitter_bdr91_and_hr92")
             if test:
-                if on and self.enabled:raise HomeAssistantError("Doorgifte is al ingeschakeld")
-                if on and self.until:raise HomeAssistantError("Proef loopt al")
+                if on and self.enabled:raise HomeAssistantError(translation_domain=DOMAIN, translation_key="forwarding_is_already_enabled")
+                if on and self.until:raise HomeAssistantError(translation_domain=DOMAIN, translation_key="test_already_running")
                 self.until=time.monotonic()+TEST_SECONDS if on else 0
             else:
-                if on and self.until:raise HomeAssistantError("Stop eerst de proef")
+                if on and self.until:raise HomeAssistantError(translation_domain=DOMAIN, translation_key="stop_the_test_first")
                 await self.save(radiators=on)
             if not self.enabled and not self.testing and self.pending:await self.send(0)
         await rt.tick(None)

@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src data:"><style>body{background:#f4f6fa;font:16px Lato,sans-serif;margin:0;padding:16px;color:#18324b;--primary-text-color:#18324b;--secondary-text-color:#4a586b;--primary-color:#047a97;--card-background-color:white;--divider-color:#d6dfe7;--primary-background-color:#f4f6fa}evohome-controller-week{display:block;max-width:1070px;margin:auto}</style><body><script src="week.js"></script><script>
+const plans={};
+for(const [id,name] of [["00","Living room"],["01","Bedroom"],["02","Kitchen"]]){
+const points=[];
+for(let day=0;day<7;day++){
+const times=day<5?[["00:00",16],["06:00",20],["08:30",17],["16:30",21],["22:30",16]]:[["00:00",16],["08:00",20],["12:00",19],["17:00",21],["23:00",16]];
+for(const [time,target] of times) points.push({day,time,target});
+}
+plans[id]={name,points};
+}
+const c=document.createElement("evohome-controller-week");c.setConfig({});document.body.appendChild(c);
+c.d=1;c.hass={language:"en",user:{is_admin:true},states:{"switch.demo":{entity_id:"switch.demo",attributes:{lokaal_schema_actief:true}}},callWS:async()=>({plans,revision:"demo"})};
+setTimeout(()=>{c.i=3;c.draw();const html=c.shadowRoot.innerText||c.shadowRoot.querySelector("main").innerText;document.title=[document.body.scrollHeight,html.includes("Tuesday"),html.includes("Living room"),c.shadowRoot.querySelectorAll(".blk").length,c.shadowRoot.querySelector("main").getBoundingClientRect().bottom].join("_")},100)
+</script></body></html>

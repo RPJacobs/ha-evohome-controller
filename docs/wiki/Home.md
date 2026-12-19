@@ -1,41 +1,31 @@
-# Evohome Controller · protocolwiki 1.6.3
+# Evohome Controller for Home Assistant
 
-Deze pagina's beschrijven wat versie 1.6.3 in Home Assistant leest, beslist en verstuurt. Ze vormen geen volledige RAMSES-specificatie. Alle voorbeeldadressen, tijden en temperaturen zijn synthetisch. Gebruik de voorbeelden uitsluitend voor offline analyse.
+**English** · [Nederlands](https://github.com/RPJacobs/ha-evohome-controller/wiki/Start-NL) · [Install and configure](https://github.com/RPJacobs/ha-evohome-controller#requirements) · [Latest release](https://github.com/RPJacobs/ha-evohome-controller/releases/latest)
 
-| Leesroute | Vraag |
+This guide describes the subset of the Honeywell Evohome RAMSES RF protocol used by this integration. It documents the implementation and observed behavior, not a manufacturer specification. All packet examples are synthetic.
+
+| Question | Read |
 | --- | --- |
-| [Installatie en herstel](https://github.com/RPJacobs/ha-evohome-controller#readme) | Welke onderdelen zijn nodig en hoe keer ik veilig terug naar de fysieke regeling? |
-| [Pakketten](https://github.com/RPJacobs/ha-evohome-controller/wiki/Pakketten) | Wat betekenen de adressen, bytes en echo's? |
-| [Overdracht](https://github.com/RPJacobs/ha-evohome-controller/wiki/Overdracht) | Wie regelt er, wanneer neemt HA over en welk doel blijft geldig? |
-| [Warmtevraag](https://github.com/RPJacobs/ha-evohome-controller/wiki/Warmtevraag) | Wanneer telt een knop mee en wat bewijst de terugmelding van de ketel? |
+| What does the gateway send and what does a packet mean? | [MQTT transport and RF packets](https://github.com/RPJacobs/ha-evohome-controller/wiki/Packets) |
+| Who controls the heating, and what happens to overrides? | [EvoTouch handover](https://github.com/RPJacobs/ha-evohome-controller/wiki/Handover) |
+| Why does a radiator call for heat with a warm room average? | [Temperature, heat demand and diagnostics](https://github.com/RPJacobs/ha-evohome-controller/wiki/Heat-demand) |
 
-## Rollen en gegevensstroom
+## Follow the data
 
-| Rol | Gegevens naar HA | Verkeer vanuit HA |
-| --- | --- | --- |
-| RAMSES CC | Configuratie, actueel schema van apparaten, entiteitsregister en pakketlog | Zoneacties tijdens volgen |
-| MQTT-gateway `18:` | Ontvangen RF-berichten op `rx`, gateway-echo in het log | JSON via `tx` met een volledig RAMSES-bericht |
-| EvoTouch `01:` | Doelen, temperaturen, systeem- en zonemodus | Modusvragen vanaf de gateway. Tijdens lokale regeling neemt HA dit controlleradres over. |
-| Voeler `03:`, `22:` of HR92 `04:` | Temperatuur, voor HR92 ook vraag, raam en verzoeken | Groepsberichten met doelen en temperaturen, gericht synchronisatieantwoord |
-| Vervangende HA-sensor | Toestand in °C en tijd van laatste rapportage | De lokale zender gebruikt de waarde in de temperatuurreeks |
-| HCE80 `02:` | Eigen systeemvraag | Geen aansturing van groepen of pomp |
-| BDR91 `13:` | Relaisfeedback | Mogelijke reactie op uitgezonden systeemvraag, geen directe relaisopdracht |
+1. **RAMSES CC** supplies the selected controller, zones, sensors, actuators, MQTT settings and packet log location. Pair devices before installing this component.
+2. **The integration** reads RF traffic and distinguishes physical transmissions from gateway echoes. HA climate entities display each zone's measured and target temperatures. A measurement and a setpoint are different values.
+3. **The active controller** distributes synchronization, targets and available temperatures. While the EvoTouch leads, HA delegates manual changes to it. When HA leads, its local schedule applies.
+4. **HR92 heads and the HCE80** determine their own requirements. The optional HA radiator-demand feature forwards eligible radiator demand. The floor controller has a separate path. A BDR91 relay can respond to a system demand.
 
-De configuratie bewaart een momentopname van de gekozen topologie. `topology.choices` combineert het levende schema en de configuratie van RAMSES CC per zone. Tijdens bedrijf gebruikt `Local` de opgeslagen koppelingen. Controleer ze opnieuw na vervanging of herindeling van apparaten.
+## What the evidence tells you
 
-## Twee lezers met verschillende doelen
+| Observation | Check before drawing a conclusion |
+| --- | --- |
+| Received frame with controller address | Negative RSSI distinguishes reception from a local echo. An address alone does not authenticate a transmitter. |
+| Exact gateway echo | Check receiver feedback separately. An echo cannot confirm valve movement. |
+| Two unanswered requests | Packet loss can mimic an absent controller. Review the additional [handover checks](https://github.com/RPJacobs/ha-evohome-controller/wiki/Handover). |
+| Demand followed by a relay change | Check floor demand, boiler state and actual flow independently before attributing the change to one device. |
 
-**Passieve waarneming.** De HA-coördinator leest elke 30 s via `reader.read_log` maximaal de laatste 512 KiB van zowel het nieuwste datumarchief als het actieve log. Onvolledige regels aan de randen vallen weg. `analyze` meet installatiewaarden en `observations.decode` reconstrueert onder andere zonenamen en veranderingen. De passieve parser heeft eigen filters. Zo kan een gericht 3150-bericht een koppeling ondersteunen terwijl de actieve parser voor die vraag een specifiek adrespatroon verlangt.
+## Safe testing
 
-**Actieve regeling.** `Local.tick` loopt elke 5 s en ook na wijzigingen en geplande synchronisatie. Een bezette vergrendeling slaat een tick over. `local_zones.inspect` scant recente ongecomprimeerde bestanden met prefix `packet_log.log`, wijzigingstijd maximaal 4.800 s oud. Per regel geldt een leeftijd vanaf −2 tot minder dan 4.800 s. De snelle MQTT-route signaleert terugkeer en kan synchronisatievragen beantwoorden. De controle van uitgaande berichten leest alleen de laatste 32 KiB van het actieve bestand.
-
-## Bewijs en grenzen
-
-| Waarneming | Wat de code ervan maakt | Wat onzeker blijft |
-| --- | --- | --- |
-| Negatieve RSSI bij het controlleradres | Aanwijzing voor een aanwezige EvoTouch | Identiteit van de fysieke zender en volledigheid van ontvangst |
-| Exacte regel met `...` | Echo van een aangeboden bericht | Ontvangst of uitvoering door een knop |
-| Twee vragen van dezelfde knop en stilte na controle | Mogelijkheid tot snelle overname | Of de fysieke controller echt uit staat |
-| Positieve vraag, kort daarna relais aan | Tijdverband tussen twee berichten | Oorzaak, branderbedrijf en waterstroming |
-
-De geteste broncombinatie is HA 2026.12.2, RAMSES CC 0.61.4 en `ramses-rf==0.61.4`. De timings hieronder komen uit de [componentcode](https://github.com/RPJacobs/ha-evohome-controller/tree/HEAD/custom_components/evohome_controller). De [offline tests](https://github.com/RPJacobs/ha-evohome-controller/tree/HEAD/tests) controleren synthetische scenario's. De genoemde tijden zijn beslisgrenzen in software. Belasting, logvertraging en pakketverlies beïnvloeden het werkelijke tijdstip.
+Start with transmission disabled. Use offline tests for protocol changes and keep a way to restore physical control. Avoid publishing raw logs or configuration exports. For timing and failure behavior see the [source](https://github.com/RPJacobs/ha-evohome-controller/tree/main/custom_components/evohome_controller) and [tests](https://github.com/RPJacobs/ha-evohome-controller/tree/main/tests). Timing thresholds below are software decisions. Scheduling, packet loss and logging latency can delay transitions.

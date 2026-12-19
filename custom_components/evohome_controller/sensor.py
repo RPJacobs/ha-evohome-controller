@@ -6,6 +6,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
+from .language import display_status
 
 UNITS = {
     "controller": "%", "floor": "%", "relay": "%",
@@ -16,8 +17,8 @@ UNITS = {
 
 async def async_setup_entry(hass, entry, async_add_entities):
     rt=hass.data[DOMAIN+"_local"]
-    extra=[Detail(rt,"master","Regelaar"),Detail(rt,"status","Status"),Detail(rt,"schedule","Actief schema"),Detail(rt,"sent","Radiatorvraag verzonden","%")]
-    extra.extend(Detail(rt,"request_"+z,"Warmtevraag "+rt.site["names"][z],"%") for z in sorted(set(rt.site["heads"].values())))
+    extra=[Detail(rt,"master"),Detail(rt,"status"),Detail(rt,"schedule"),Detail(rt,"sent","%")]
+    extra.extend(Detail(rt,"request_"+z,"%",rt.site["names"][z]) for z in sorted(set(rt.site["heads"].values())))
     async_add_entities(extra)
     async_add_entities(Observation(entry, key) for key in UNITS)
 
@@ -49,9 +50,10 @@ class Observation(CoordinatorEntity, SensorEntity):
 class Detail(SensorEntity):
     _attr_should_poll=False
     _attr_has_entity_name=True
-    def __init__(self,rt,key,name,unit=None):
+    def __init__(self,rt,key,unit=None,zone=None):
         self.rt,self.key=rt,key
-        self._attr_name=name
+        self._attr_translation_key="request" if zone is not None else key
+        if zone is not None:self._attr_translation_placeholders={"zone":zone}
         self._attr_unique_id=rt.entry.entry_id+"_"+key
         self._attr_device_info=dict(identifiers={(DOMAIN,rt.entry.entry_id)})
         self._attr_native_unit_of_measurement=unit
@@ -67,7 +69,7 @@ class Detail(SensorEntity):
             if not rt.settings["enabled"]:return "Uit"
             if rt.touch.active:return "EvoTouch"
             return "Home Assistant" if rt.status=="actief" else "Wachten"
-        if self.key=="status":return rt.status
+        if self.key=="status":return display_status(rt)
         if self.key=="sent":return None if rt.touch.active else rt.demand.last
         if self.key=="schedule":return "EvoTouch" if rt.touch.active else "HA" if rt.status=="actief" else "Gepauzeerd"
         if self.key.startswith("request_"):

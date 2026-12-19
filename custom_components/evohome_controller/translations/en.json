@@ -53,6 +53,308 @@
       },
       "last_seen": {
         "name": "Last usable RF message"
+      },
+      "master": {
+        "name": "Controller",
+        "state": {
+          "Uit": "Off",
+          "Wachten": "Waiting",
+          "EvoTouch": "EvoTouch",
+          "Home Assistant": "Home Assistant"
+        }
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "actief": "Active",
+          "opstarten": "Starting",
+          "zender uit": "Transmitter off",
+          "EvoTouch regelt": "EvoTouch in control",
+          "RAMSES CC niet beschikbaar": "RAMSES CC unavailable",
+          "wacht op RF": "Waiting for RF",
+          "EvoTouch · wacht op RAMSES": "EvoTouch · waiting for RAMSES"
+        },
+        "state_attributes": {
+          "controleverzoeken": {
+            "name": "Probes"
+          },
+          "radio_echo": {
+            "name": "Radio echo"
+          },
+          "laatste_evotouch": {
+            "name": "Last EvoTouch signal"
+          },
+          "ontbrekende_metingen": {
+            "name": "Missing readings"
+          }
+        }
+      },
+      "schedule": {
+        "name": "Active schedule",
+        "state": {
+          "Gepauzeerd": "Paused",
+          "HA": "HA",
+          "EvoTouch": "EvoTouch"
+        }
+      },
+      "sent": {
+        "name": "Radiator demand sent",
+        "state_attributes": {
+          "status": {
+            "name": "Status",
+            "state": {
+              "uit": "Off",
+              "storing": "Fault",
+              "EvoTouch gedetecteerd": "EvoTouch detected",
+              "radio-echo": "Radio echo",
+              "geen radio-echo": "No radio echo",
+              "geen vraag": "No demand",
+              "EvoTouch regelt": "EvoTouch in control"
+            }
+          },
+          "vraag_per_knop": {
+            "name": "Demand per valve"
+          }
+        }
+      },
+      "request": {
+        "name": "Heat demand {zone}"
+      }
+    },
+    "binary_sensor": {
+      "window": {
+        "name": "Window {zone}",
+        "state_attributes": {
+          "open_bronnen": {
+            "name": "Open sources"
+          },
+          "onbekende_bronnen": {
+            "name": "Unknown sources"
+          },
+          "bronnen": {
+            "name": "Sources"
+          },
+          "lokaal_gepauzeerd": {
+            "name": "Local control paused"
+          }
+        }
+      }
+    },
+    "switch": {
+      "local_radio": {
+        "name": "Local zone control",
+        "state_attributes": {
+          "status": {
+            "name": "Status",
+            "state": {
+              "actief": "Active",
+              "opstarten": "Starting",
+              "zender uit": "Transmitter off",
+              "EvoTouch regelt": "EvoTouch in control",
+              "RAMSES CC niet beschikbaar": "RAMSES CC unavailable",
+              "wacht op RF": "Waiting for RF",
+              "EvoTouch · wacht op RAMSES": "EvoTouch · waiting for RAMSES"
+            }
+          },
+          "regelaar": {
+            "name": "Controller",
+            "state": {
+              "Uit": "Off"
+            }
+          },
+          "lokaal_schema_actief": {
+            "name": "Local schedule active"
+          },
+          "ontbrekende_metingen": {
+            "name": "Missing readings"
+          },
+          "radio_echo": {
+            "name": "Radio echo"
+          },
+          "ketelrelais_direct": {
+            "name": "Direct boiler relay"
+          }
+        }
+      },
+      "rad_test": {
+        "name": "3-minute radiator test",
+        "state_attributes": {
+          "status": {
+            "name": "Status",
+            "state": {
+              "uit": "Off",
+              "storing": "Fault",
+              "EvoTouch gedetecteerd": "EvoTouch detected",
+              "radio-echo": "Radio echo",
+              "geen radio-echo": "No radio echo",
+              "geen vraag": "No demand",
+              "EvoTouch regelt": "EvoTouch in control"
+            }
+          },
+          "laatste_opdracht_pct": {
+            "name": "Last command (%)"
+          },
+          "vraag_per_knop": {
+            "name": "Demand per valve"
+          },
+          "relais": {
+            "name": "Relay"
+          },
+          "nulmelding_nodig": {
+            "name": "Zero demand required"
+          },
+          "proef_resterend_s": {
+            "name": "Test remaining (s)"
+          }
+        }
+      },
+      "rad_demand": {
+        "name": "BDR91 radiator demand",
+        "state_attributes": {
+          "status": {
+            "name": "Status",
+            "state": {
+              "uit": "Off",
+              "storing": "Fault",
+              "EvoTouch gedetecteerd": "EvoTouch detected",
+              "radio-echo": "Radio echo",
+              "geen radio-echo": "No radio echo",
+              "geen vraag": "No demand",
+              "EvoTouch regelt": "EvoTouch in control"
+            }
+          },
+          "laatste_opdracht_pct": {
+            "name": "Last command (%)"
+          },
+          "vraag_per_knop": {
+            "name": "Demand per valve"
+          },
+          "relais": {
+            "name": "Relay"
+          },
+          "nulmelding_nodig": {
+            "name": "Zero demand required"
+          },
+          "proef_resterend_s": {
+            "name": "Test remaining (s)"
+          }
+        }
+      }
+    },
+    "climate": {
+      "zone": {
+        "state_attributes": {
+          "open_bronnen": {
+            "name": "Open sources"
+          },
+          "onbekende_bronnen": {
+            "name": "Unknown sources"
+          },
+          "preset_mode": {
+            "name": "Preset",
+            "state": {
+              "Schema": "Schedule",
+              "Tijdelijk": "Temporary",
+              "Permanent": "Permanent",
+              "Tot volgende wisseling": "Until next change"
+            }
+          },
+          "regelaar": {
+            "name": "Controller"
+          },
+          "evotouch_modus": {
+            "name": "EvoTouch mode",
+            "state": {
+              "Schema": "Schedule",
+              "Tijdelijk": "Temporary",
+              "Permanent": "Permanent",
+              "Tot volgende wisseling": "Until next change"
+            }
+          },
+          "systeemmodus": {
+            "name": "System mode",
+            "state": {
+              "Automatisch": "Automatic",
+              "Verwarming uit": "Heating off",
+              "Afwezig": "Away",
+              "Vakantie": "Holiday",
+              "Vrije dag": "Day off",
+              "Aangepast": "Custom"
+            }
+          },
+          "zender": {
+            "name": "Transmitter",
+            "state": {
+              "actief": "Active",
+              "opstarten": "Starting",
+              "zender uit": "Transmitter off",
+              "EvoTouch regelt": "EvoTouch in control",
+              "RAMSES CC niet beschikbaar": "RAMSES CC unavailable",
+              "wacht op RF": "Waiting for RF",
+              "EvoTouch · wacht op RAMSES": "EvoTouch · waiting for RAMSES"
+            }
+          },
+          "bron": {
+            "name": "Source",
+            "state": {
+              "HR92-gemiddelde": "HR92 average"
+            }
+          },
+          "meting": {
+            "name": "Reading"
+          },
+          "programma": {
+            "name": "Schedule"
+          },
+          "tot": {
+            "name": "Until"
+          },
+          "raam_open": {
+            "name": "Window open"
+          },
+          "laatste_radio_echo": {
+            "name": "Last radio echo"
+          },
+          "direct_ketelcommando": {
+            "name": "Direct boiler command"
+          },
+          "warmtevraag_pct": {
+            "name": "Heat demand (%)"
+          },
+          "warmtevraag_per_knop": {
+            "name": "Heat demand per valve"
+          },
+          "wacht_op_evotouch": {
+            "name": "Waiting for EvoTouch"
+          },
+          "laatste_evotouch": {
+            "name": "Last EvoTouch signal"
+          },
+          "doel_ontvangen": {
+            "name": "Target received"
+          },
+          "wijziging_in_afwachting": {
+            "name": "Change pending"
+          },
+          "aangevraagd": {
+            "name": "Requested"
+          },
+          "raam_bronnen": {
+            "name": "Window sources"
+          },
+          "temperaturen_per_knop": {
+            "name": "Temperatures per valve"
+          },
+          "metingen_per_knop": {
+            "name": "Readings per valve"
+          },
+          "aantal_metingen": {
+            "name": "Reading count"
+          },
+          "knoppen_zonder_meting": {
+            "name": "Valves without readings"
+          }
+        }
       }
     }
   },
@@ -156,6 +458,75 @@
       "unavailable": "Integration not loaded.",
       "conflict": "Schedule changed. Reopen this form.",
       "own_contact": "HR92 included automatically. Choose external contacts."
+    }
+  },
+  "exceptions": {
+    "evotouch_is_still_present": {
+      "message": "EvoTouch is still present."
+    },
+    "temperature_missing": {
+      "message": "Temperature missing"
+    },
+    "unknown_schedule": {
+      "message": "Unknown schedule"
+    },
+    "only_heating_is_supported": {
+      "message": "Only heating is supported"
+    },
+    "choose_5_22_c_in_steps_of_0_5_c": {
+      "message": "Choose 5–22 °C in steps of 0.5 °C."
+    },
+    "local_transmitter_paused": {
+      "message": "Local transmitter paused."
+    },
+    "window_open_or_no_recent_temperature_reading": {
+      "message": "Window open or no recent temperature reading."
+    },
+    "saved_transmission_is_still_unconfirmed": {
+      "message": "Saved. Transmission is still unconfirmed."
+    },
+    "check_the_transmitter_bdr91_and_hr92": {
+      "message": "Check the transmitter, BDR91 and HR92"
+    },
+    "forwarding_is_already_enabled": {
+      "message": "Forwarding is already enabled"
+    },
+    "test_already_running": {
+      "message": "Test already running"
+    },
+    "stop_the_test_first": {
+      "message": "Stop the test first"
+    },
+    "no_recent_connection_to_evotouch": {
+      "message": "No recent connection to EvoTouch."
+    },
+    "ramses_zone_missing_or_disabled": {
+      "message": "RAMSES zone missing or disabled."
+    },
+    "ramses_could_not_forward_the_change": {
+      "message": "RAMSES could not forward the change."
+    },
+    "ramses_cc_is_not_loaded": {
+      "message": "RAMSES CC is not loaded"
+    },
+    "legacy_configuration_without_zones_set_up_this_integration_again": {
+      "message": "Legacy configuration without zones. Set up this integration again."
+    },
+    "cannot_read_the_ramses_log": {
+      "message": "Cannot read the RAMSES log."
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "0": "Monday",
+        "1": "Tuesday",
+        "2": "Wednesday",
+        "3": "Thursday",
+        "4": "Friday",
+        "5": "Saturday",
+        "6": "Sunday"
+      }
     }
   }
 }

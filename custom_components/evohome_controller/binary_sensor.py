@@ -12,7 +12,8 @@ class Window(BinarySensorEntity):
     _attr_device_class=BinarySensorDeviceClass.WINDOW
     def __init__(self,rt,z):
         self.rt,self.z=rt,z
-        self._attr_name="Raam "+rt.site["names"][z]
+        self._attr_translation_key="window"
+        self._attr_translation_placeholders={"zone":rt.site["names"][z]}
         self._attr_unique_id=rt.entry.entry_id+"_window_"+z
         self._attr_device_info=dict(identifiers={(DOMAIN,rt.entry.entry_id)})
     async def async_added_to_hass(self):

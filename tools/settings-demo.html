@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src data:"><style>body{background:#f4f6fa;font:16px Lato,sans-serif;margin:0;padding:16px;color:#18324b;--primary-text-color:#18324b;--secondary-text-color:#4a586b;--primary-color:#047a97;--card-background-color:white;--divider-color:#d6dfe7;--primary-background-color:#f4f6fa}evohome-controller-settings{display:block;max-width:1070px;margin:auto}</style><body><script src="week.js"></script><script>
+const c=document.createElement("evohome-controller-settings");c.setConfig({});document.body.appendChild(c);
+const states={},meters={},slots={phase:"Boiler status",power:"Burner power",supply:"Flow",return:"Return",pump:"Pump speed"};
+for(const [k,v] of Object.entries({phase:"Heating",power:"28 %",supply:"43 °C",return:"36 °C",pump:"45 %"})){
+const id="sensor.demo_"+k;states[id]={entity_id:id,state:v,attributes:{friendly_name:slots[k]}};meters[k]=id;
+}
+const contact="binary_sensor.demo_window";states[contact]={entity_id:contact,state:"Closed",attributes:{friendly_name:"Living room window"}};
+c.hass={language:"en",user:{is_admin:true},states,callWS:async()=>({slots,names:{"00":"Living room","01":"Bedroom","02":"Kitchen"},suggested:{},heads:{first:"01",second:"01",third:"02"},hints:{},settings:{windows:{"00":[contact]},meters}})};
+setTimeout(()=>{c.shadowRoot.querySelector("details").open=true;const m=c.shadowRoot.querySelector("main");document.title=[m.innerText.includes("Window contacts"),m.innerText.includes("Boiler"),m.getBoundingClientRect().bottom].join("_")},100)
+</script></body></html>

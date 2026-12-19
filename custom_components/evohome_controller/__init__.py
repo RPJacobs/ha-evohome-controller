@@ -17,9 +17,9 @@ async def async_setup_entry(hass, entry):
     from homeassistant.exceptions import ConfigEntryNotReady
     entries=hass.config_entries.async_entries("ramses_cc")
     if not any(e.state.value=="loaded" and e.entry_id==entry.data.get("ram_entry",e.entry_id) for e in entries):
-        raise ConfigEntryNotReady("RAMSES CC is niet geladen")
+        raise ConfigEntryNotReady(translation_domain=DOMAIN, translation_key="ramses_cc_is_not_loaded")
     if "names" not in entry.data:
-        raise ConfigEntryNotReady("Oude configuratie zonder zones. Configureer deze integratie opnieuw.")
+        raise ConfigEntryNotReady(translation_domain=DOMAIN, translation_key="legacy_configuration_without_zones_set_up_this_integration_again")
     directory=hass.config.path(entry.data["directory"])
     devices={k:entry.data.get(k) for k in ("controller","floor","relay")}
 
@@ -29,7 +29,7 @@ async def async_setup_entry(hass, entry):
                 read_log, directory, devices, time()
             )
         except OSError as err:
-            raise UpdateFailed(f"RAMSES log: {err}") from err
+            raise UpdateFailed(translation_domain=DOMAIN, translation_key="cannot_read_the_ramses_log") from err
 
     coordinator = DataUpdateCoordinator(
         hass, logging.getLogger(__name__), name=DOMAIN, config_entry=entry,

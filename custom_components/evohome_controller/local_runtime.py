@@ -1,4 +1,5 @@
 """Controller owned by HA. Never drives the boiler relay directly."""
+from .const import DOMAIN
 import asyncio,json,logging,time
 from pathlib import Path
 from homeassistant.components import mqtt
@@ -105,14 +106,14 @@ class Local:
         for fn in tuple(self.listeners):fn()
     async def change(self,z,value):
         if value is not None and not (number(value,5,22) and value*2==int(value*2)):
-            raise HomeAssistantError("Kies 5 t/m 22 °C in stappen van 0,5 °C.")
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="choose_5_22_c_in_steps_of_0_5_c")
         async with self.lock:
             if self.touch.active:
                 await self.touch.forward(z,value)
                 return
-            if self.closed or self.status!="actief":raise HomeAssistantError("Lokale zender is gepauzeerd.")
+            if self.closed or self.status!="actief":raise HomeAssistantError(translation_domain=DOMAIN, translation_key="local_transmitter_paused")
             if value is not None and (self.rooms[z]["window"] or self.rooms[z]["current"] is None):
-                raise HomeAssistantError("Raam open of geen recente temperatuur.")
+                raise HomeAssistantError(translation_domain=DOMAIN, translation_key="window_open_or_no_recent_temperature_reading")
             cmd=dict(self.settings["manual"])
             if value is None:cmd.pop(z,None)
             else:cmd[z]=dict(at=time.time(),zone=z,target=value)
@@ -120,7 +121,7 @@ class Local:
             await self.store.async_save(cfg)
             self.settings=cfg
         await self.tick(None)
-        if self.status!="actief":raise HomeAssistantError("Opgeslagen. Verzending nog niet bevestigd.")
+        if self.status!="actief":raise HomeAssistantError(translation_domain=DOMAIN, translation_key="saved_transmission_is_still_unconfirmed")
     async def collision(self):
         self.touch.detect(time.time())
     async def tick(self,_,publish=True):

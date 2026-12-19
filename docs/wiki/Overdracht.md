@@ -1,6 +1,8 @@
-# Overdracht en zonemodus in 1.6.3
+# Overdracht en zonemodus in 1.6.4
 
-[Wiki](https://github.com/RPJacobs/ha-evohome-controller/wiki) · [Pakketten](https://github.com/RPJacobs/ha-evohome-controller/wiki/Pakketten) · [Warmtevraag](https://github.com/RPJacobs/ha-evohome-controller/wiki/Warmtevraag)
+[English](https://github.com/RPJacobs/ha-evohome-controller/wiki/Handover) · **Nederlands**
+
+[Wiki](https://github.com/RPJacobs/ha-evohome-controller/wiki/Start-NL) · [Pakketten](https://github.com/RPJacobs/ha-evohome-controller/wiki/Pakketten) · [Warmtevraag](https://github.com/RPJacobs/ha-evohome-controller/wiki/Warmtevraag)
 
 ## Van lokale regeling naar volgen
 

@@ -1,4 +1,5 @@
 """Separate physical-controller traffic from gateway echoes."""
+from .const import DOMAIN
 import asyncio,json,re
 from homeassistant.components import mqtt
 import time
@@ -291,12 +292,12 @@ class Monitor:
     async def forward(self,z,value):
         rt=self.rt
         if rt.closed or not rt.settings["enabled"] or rt.status!=FOLLOW or time.time()-self.last>=QUIET:
-            raise HomeAssistantError("Geen recente verbinding met de EvoTouch.")
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="no_recent_connection_to_evotouch")
         reg=er.async_get(rt.hass)
         eid=reg.async_get_entity_id("climate","ramses_cc",rt.site["controller"]+"_"+z)
         item=reg.async_get(eid) if eid else None
         if not item or item.config_entry_id!=rt.site["ram_entry"] or item.disabled_by:
-            raise HomeAssistantError("RAMSES-zone ontbreekt of is uitgeschakeld.")
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="ramses_zone_missing_or_disabled")
         action="reset_zone_mode" if value is None else "set_zone_mode"
         data={"entity_id":eid}
         if value is not None:data.update(mode="advanced_override",setpoint=value)
@@ -311,5 +312,5 @@ class Monitor:
                 await rt.hass.services.async_call("ramses_cc",action,data,blocking=True)
         except Exception as exc:
             self.pending.pop(z,None)
-            raise HomeAssistantError("RAMSES kon de wijziging niet doorgeven.") from exc
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="ramses_could_not_forward_the_change") from exc
         rt.notify()

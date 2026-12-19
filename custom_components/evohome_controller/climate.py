@@ -4,6 +4,7 @@ from homeassistant.components.climate import ClimateEntity,ClimateEntityFeature,
 from homeassistant.const import UnitOfTemperature,ATTR_TEMPERATURE
 from homeassistant.exceptions import HomeAssistantError
 from .const import DOMAIN
+from .language import display_status
 
 
 async def async_setup_entry(hass,entry,async_add_entities):
@@ -12,6 +13,7 @@ async def async_setup_entry(hass,entry,async_add_entities):
 
 class Zone(ClimateEntity):
     _attr_should_poll=False
+    _attr_translation_key="zone"
     _attr_native_temperature_unit=UnitOfTemperature.CELSIUS
     _attr_target_temperature_step=.5
     _attr_min_temp=5
@@ -71,14 +73,14 @@ class Zone(ClimateEntity):
                 aantal_metingen=len(values),knoppen_zonder_meting=[h for h in heads if h not in values])
         return dict(zone=self.z,**extra,bron=r.get("source"),meting=stamp(r.get("measured_at")),
                     programma=r.get("scheduled"),tot=stamp(r.get("until")),
-                    raam_open=r.get("window"),zender=self.rt.status,
+                    raam_open=r.get("window"),zender=display_status(self.rt),
                     laatste_radio_echo=None if touch and touch.active else stamp(self.rt.last),direct_ketelcommando=False)
     async def async_set_temperature(self,**kwargs):
-        if ATTR_TEMPERATURE not in kwargs:raise HomeAssistantError("Temperatuur ontbreekt")
+        if ATTR_TEMPERATURE not in kwargs:raise HomeAssistantError(translation_domain=DOMAIN, translation_key="temperature_missing")
         await self.rt.change(self.z,kwargs[ATTR_TEMPERATURE])
     async def async_set_preset_mode(self,preset_mode):
         if preset_mode=="Schema":await self.rt.change(self.z,None)
         elif preset_mode=="Tijdelijk":await self.rt.change(self.z,self.native_target_temperature)
-        else:raise HomeAssistantError("Onbekend programma")
+        else:raise HomeAssistantError(translation_domain=DOMAIN, translation_key="unknown_schedule")
     async def async_set_hvac_mode(self,hvac_mode):
-        if hvac_mode!=HVACMode.HEAT:raise HomeAssistantError("Alleen verwarming")
+        if hvac_mode!=HVACMode.HEAT:raise HomeAssistantError(translation_domain=DOMAIN, translation_key="only_heating_is_supported")

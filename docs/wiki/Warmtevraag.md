@@ -1,6 +1,8 @@
-# Temperatuur, warmtevraag en storingen in 1.6.3
+# Temperatuur, warmtevraag en storingen in 1.6.4
 
-[Wiki](https://github.com/RPJacobs/ha-evohome-controller/wiki) · [Pakketten](https://github.com/RPJacobs/ha-evohome-controller/wiki/Pakketten) · [Overdracht](https://github.com/RPJacobs/ha-evohome-controller/wiki/Overdracht)
+[English](https://github.com/RPJacobs/ha-evohome-controller/wiki/Heat-demand) · **Nederlands**
+
+[Wiki](https://github.com/RPJacobs/ha-evohome-controller/wiki/Start-NL) · [Pakketten](https://github.com/RPJacobs/ha-evohome-controller/wiki/Pakketten) · [Overdracht](https://github.com/RPJacobs/ha-evohome-controller/wiki/Overdracht)
 
 ## Van meting naar lokaal doel
 
@@ -53,6 +55,6 @@ De proefduur en de nulmelding zijn softwaregedrag. Controleer bij onverwachte wa
 | Wel 3150 maar geen doorgifte | Zonebyte, derde adres, tijd sinds doelwijziging, raamstatus, actuele regelaar en schakelaar |
 | Echo aanwezig, relais blijft uit | Binding, overige installatievoorwaarden en afzonderlijke 3EF0-terugmelding |
 | Nul bevestigd, relais blijft aan | Zelfstandige verdelervraag, andere regelaars, ouderdom van feedback en fysieke installatie |
-| Status gepauzeerd | Controleer logtoegang en -rotatie, MQTT, klok en actuele RAMSES CC-status. Bouw veilig af volgens de [herstelprocedure](https://github.com/RPJacobs/ha-evohome-controller#controle-en-herstel). |
+| Status gepauzeerd | Controleer logtoegang en -rotatie, MQTT, klok en actuele RAMSES CC-status. Bouw veilig af volgens de [herstelprocedure](https://github.com/RPJacobs/ha-evohome-controller/blob/main/README.nl.md#controle-en-herstel). |
 
 Bronnen zijn `local_zones.py`, `equipment.py`, `radiator_demand.py`, `binary_sensor.py`, `reader.py` en `observations.py`. Voor offline voorbeelden zie `test_packets.py` en `test_reader.py`.
